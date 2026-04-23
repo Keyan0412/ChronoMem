@@ -1,0 +1,24 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.3
+    container_name: chronomem-es
+    ports:
+      - "9200:9200"
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.security.http.ssl.enabled: "false"
+      ES_JAVA_OPTS: "-Xms1g -Xmx1g"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    command:
+      - /bin/bash
+      - -c
+      - |
+        if ! /usr/share/elasticsearch/bin/elasticsearch-plugin list | grep -q analysis-smartcn; then
+          /usr/share/elasticsearch/bin/elasticsearch-plugin install --batch analysis-smartcn;
+        fi
+        exec /usr/local/bin/docker-entrypoint.sh eswrapper
+
+volumes:
+  esdata:
