@@ -4,13 +4,13 @@ ChronoMem is a monorepo for long-dialogue memory construction, storage, retrieva
 
 ## Layout
 
-- `src/dialogue_memory_pipeline/`
+- `src/chronomem/`
   Upstream memory-construction package code.
-- `tests/dialogue_memory_pipeline/`
+- `tests/`
   Package tests.
-- `scripts/dialogue_memory_pipeline/`
+- `scripts/`
   Runnable entrypoints for demos and data export.
-- `examples/dialogue_memory_pipeline/`
+- `examples/`
   Minimal usage examples.
 - `docs/`
   Project and package documentation.
@@ -19,17 +19,18 @@ ChronoMem is a monorepo for long-dialogue memory construction, storage, retrieva
 
 ## Current Packages
 
-### `dialogue_memory_pipeline`
+### `chronomem`
 
 The upstream package turns a long dialogue into:
 
 - candidate boundaries
-- local discourse states
 - finalized segments
 - normalized episodic memory records
+- JSONL-backed memory stores
+- sparse, hybrid, and Elasticsearch-backed retrieval
 
 Its import path remains:
 
 ```python
-from dialogue_memory_pipeline import DialogueSegmentationPipeline
+from chronomem import DialogueMemoryConstructor
 ```

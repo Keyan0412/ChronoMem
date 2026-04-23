@@ -97,7 +97,7 @@ Run the current pipeline on every unique session.
 
 For each session:
 
-1. call `pipeline.run(turns, dialogue_id=session_id)`
+1. call `constructor.run(turns, dialogue_id=session_id)`
 2. export normalized episode records
 3. attach the original session timestamp if needed
 

@@ -3,5 +3,5 @@ pythonpath = [
   "src",
 ]
 testpaths = [
-  "tests/dialogue_memory_pipeline",
+  "tests",
 ]

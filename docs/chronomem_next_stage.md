@@ -2,7 +2,7 @@
 
 ## Project Name
 
-The unified memory system built on top of `dialogue_memory_pipeline` will use the project name:
+The unified memory system built on top of `chronomem` will use the project name:
 
 `ChronoMem`
 
@@ -29,13 +29,12 @@ This keeps the current pipeline focused while making room for long-context retri
 Repository role today:
 
 - dialogue segmentation
-- local state extraction
-- transition judgment
+- boundary validation
 - episodic memory building
 
 Recommended logical package name:
 
-- `chronomem.pipeline`
+- `chronomem.constructor`
 
 Main outputs:
 
@@ -159,10 +158,10 @@ Recommended when:
 Suggested structure:
 
 ```text
-dialogue_memory_pipeline/
+chronomem/
   docs/
     chronomem_next_stage.md
-  src/dialogue_memory_pipeline/
+  src/chronomem/
   scripts/
   outputs/
   exports/
@@ -194,12 +193,12 @@ Suggested structure:
 
 ```text
 chronomem/
-  packages/
-    dialogue_memory_pipeline/
-    chronomem_store/
-    chronomem_retrieve/
-    chronomem_rerank/
-    chronomem_eval/
+  src/chronomem/
+    constructor/
+    store/
+    retrieve/
+    rerank/
+    eval/
   docs/
   configs/
   experiments/
@@ -259,7 +258,7 @@ Create a reproducible evaluation pipeline for:
 
 Recommended subsystem names:
 
-- `ChronoMem Pipeline`
+- `ChronoMem Constructor`
 - `ChronoMem Store`
 - `ChronoMem Retrieve`
 - `ChronoMem Rerank`
@@ -267,7 +266,7 @@ Recommended subsystem names:
 
 Recommended repo naming:
 
-- current upstream repo: keep as `dialogue_memory_pipeline`
+- current upstream repo: keep as `chronomem`
 - future unified repo: `chronomem`
 
 ## Immediate Action Items
@@ -285,7 +284,7 @@ The next concrete implementation steps for this repository are:
 
 The core ChronoMem components are:
 
-1. `ChronoMem Pipeline`
+1. `ChronoMem Constructor`
 2. `ChronoMem Store`
 3. `ChronoMem Retrieve`
 4. `ChronoMem Rerank`
